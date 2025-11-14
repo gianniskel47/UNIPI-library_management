@@ -2,8 +2,6 @@ package Classes;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collector;
-import java.util.stream.Collectors;
 
 import Interfaces.DataProcessor;
 import Interfaces.Searchable;
@@ -32,15 +30,21 @@ public class LibraryService implements DataProcessor, Searchable<Loan> {
 
     private void ReturnBook(int loanId){
         Optional optional = searchById(loanId);
-        
+        System.out.println(optional);
     }
 
     @Override
     public List<Book> findAllAvailableBooks() {
-        List<Book> books = databaseManager.getAllBooks();
-        books.stream().filter(book -> book.isAvailable())
+        try{
+             List<Book> books = databaseManager.getAllBooks();
+             books.stream().filter(book -> book.isAvailable()).toList();
 
-       return databaseManager.getAllBooks().stream().filter(book -> book.isAvailable()).toList();
+               return databaseManager.getAllBooks().stream().filter(book -> book.isAvailable()).toList();
+        }catch(Exception e){
+            System.out.println(e);
+            return null;
+        }
+       
     }
 
     @Override
