@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.TransferQueue;
 
 public class DatabaseManager {
     
@@ -42,7 +43,7 @@ public class DatabaseManager {
     private void insertBook(Book book) throws SQLException{
         String query = "INSERT INTO books (BOOK_ID, TITLE, AUTHOR, PUBLICATION_YEAR, IS_AVAILABLE) VALUES(?,?,?,?,?)";
         try(PreparedStatement preparedStatement = connection.prepareStatement(query)){
-            preparedStatement.setInt(2, book.getId());
+            preparedStatement.setInt(1, book.getId());
             preparedStatement.setString(2, book.getTitle());
             preparedStatement.setString(3, book.getAuthor());
             preparedStatement.setInt(4, book.getPublicationYear());
@@ -76,6 +77,18 @@ public class DatabaseManager {
             preparedStatement.setString(5, loan.getRetuDate().toString());
             preparedStatement.executeUpdate();
             System.out.println("Loan added to the database");
+        }
+    }
+
+    public void updateBook(Book book) throws SQLException{
+        String query = "UPDATE books SET TITLE = ?, AUTHOR = ?, PUBLICATION_YEAR = ?, IS_AVAILABLE = ? WHERE BOOK_ID = ?";
+        try(PreparedStatement preparedStatement = connection.prepareStatement(query)){
+            preparedStatement.setString(1, book.getTitle());
+            preparedStatement.setString(2, book.getAuthor());
+            preparedStatement.setInt(3, book.getPublicationYear());
+            preparedStatement.setInt(4, book.isAvailable() ? 1 : 0);
+            preparedStatement.setInt(5, book.getId());
+            System.out.println("Book updated in the database");
         }
     }
 
